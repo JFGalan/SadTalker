@@ -9,7 +9,7 @@ import os
 from skimage import transform as trans
 import torch
 import warnings
-warnings.filterwarnings("ignore", category=np.VisibleDeprecationWarning) 
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 warnings.filterwarnings("ignore", category=FutureWarning) 
 
 
@@ -25,7 +25,7 @@ def POS(xp, x):
     A[1:2*npts:2, 4:7] = x.transpose()
     A[1:2*npts:2, 7] = 1
 
-    b = np.reshape(xp.transpose(), [2*npts, 1])
+    b = np.reshape(xp.transpose(), [2*npts])
 
     k, _, _, _ = np.linalg.lstsq(A, b)
 
